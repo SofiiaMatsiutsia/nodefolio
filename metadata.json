@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "React Example",
+  "description": "A React example project for deployment.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
