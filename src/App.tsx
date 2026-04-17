@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo, useState, useEffect } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import { forceSimulation, forceLink, forceManyBody, forceCenter, forceCollide } from 'd3-force';
@@ -26,6 +28,21 @@ interface LinkData {
 }
 
 type FilterType = 'all' | 'app' | 'challenge' | 'webinar';
+type ZoomAnimationType =
+  | 'easeOut'
+  | 'linear'
+  | 'easeInQuad'
+  | 'easeOutQuad'
+  | 'easeInOutQuad'
+  | 'easeInCubic'
+  | 'easeOutCubic'
+  | 'easeInOutCubic'
+  | 'easeInQuart'
+  | 'easeOutQuart'
+  | 'easeInOutQuart'
+  | 'easeInQuint'
+  | 'easeOutQuint'
+  | 'easeInOutQuint';
 
 const CANVAS_SIZE = 4000;
 const CENTER = CANVAS_SIZE / 2;
@@ -232,8 +249,15 @@ const GalleryCanvas = ({
   links: LinkData[]; 
   selectedNode: NodeData | null;
   onSelectNode: (node: NodeData | null) => void;
-  zoomToElement: (id: string, scale?: number, animationTime?: number, animationType?: string) => void;
-  resetTransform: (animationTime?: number, animationType?: string) => void;
+  zoomToElement: (
+    node: string | HTMLElement,
+    scale?: number,
+    animationTime?: number,
+    animationType?: ZoomAnimationType,
+    offsetX?: number,
+    offsetY?: number
+  ) => void;
+  resetTransform: (animationTime?: number, animationType?: ZoomAnimationType) => void;
   canvasSize: { width: number, height: number };
   activeFilter: FilterType;
   openedNodes: Set<string>;
